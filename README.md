@@ -93,7 +93,7 @@ Sheet cards 24, 32, 33, 26, 27, 29, 30, 36, 38, 39, 41 and 47 were not added (re
   - 3 players: 8 games
   - 4 players: 16 games
 
-## Open sources and to-do (for Jette)
+## Open sources and to-do
 
 - [ ] **No source yet:** TV investigation and Home tap filter. Both show "Team proposal (source to be added)".
 - [ ] **Weak fit between card and source.** A better source for each would let the tag change from "Scenario" to "Backed by a project source".
