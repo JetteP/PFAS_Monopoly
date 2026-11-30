@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever chemicals: who pays?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <!-- slightly wobbly edges, like an ink outline drawn by hand -->
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<main id="setup">
+  <div class="sbox">
+    <div class="shero">
+      <small>A BOARD GAME ABOUT PFAS</small>
+      <h1>Forever chemicals: who pays?</h1>
+      <p>Buy streets, build factories and put the other players out of business. But everyone shares the river, and everyone loses if it fills with PFAS.</p>
+    </div>
+    <div class="sbody">
+      <div><div class="slabel">HOW MANY PLAYERS?</div><div class="seg" id="segN"></div><div class="presets" id="presets"></div></div>
+      <div><div class="slabel">NAMES, PERSON OR BOT, AND PRODUCT ICONS</div><div id="seats" style="display:grid;gap:10px"></div></div>
+      <div class="sfoot">
+        <div class="how">One device, passed around the table. Dice, cards and votes happen on screen. Bots play by themselves, so you can also play alone.</div>
+        <button class="btn green" id="startBtn" type="button" style="font-size:24px;padding:16px 34px">Start game</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="game" hidden>
+  <div class="col left">
+    <div class="roundchip" id="roundChip"></div>
+    <div id="players"></div>
+  </div>
+
+  <div class="boardwrap">
+    <svg id="board" viewBox="-28 -28 1156 1156" role="img" aria-label="Game board: a ring of 40 spaces with a river of 20 spaces inside"></svg>
+    <div id="diceStage" aria-live="polite"></div>
+    <div id="banner" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="col right">
+    <div class="turn">
+      <div class="whose"><div class="pav" id="whoAv"></div><div><small id="whoSub">NOW PLAYING</small><h2 id="whoName"></h2></div></div>
+      <div class="hint" id="hint"></div>
+      <div class="lastroll" id="lastRoll"></div>
+      <button class="btn green roll" id="rollBtn" type="button" disabled>Roll dice</button>
+      <button class="btn yellow endturn" id="endBtn" type="button" disabled>End turn</button>
+      <div class="row3">
+        <button class="btn ghost" id="buildBtn" type="button" disabled><b>🏭</b>Build</button>
+        <button class="btn ghost" id="cardsBtn" type="button" disabled><b>🃏</b>Cards</button>
+        <button class="btn ghost" id="tradeBtn" type="button" disabled><b>🤝</b>Trade</button>
+      </div>
+      <div class="lawbox"><h4>LAWS IN FORCE</h4><div class="chips" id="lawChips"></div></div>
+      <div class="tools">
+        <button class="btn small ghost" id="logBtn" type="button">📜 Log</button>
+        <button class="btn small ghost" id="rulesBtn" type="button" title="All the rules, explained exactly" aria-label="Open all the rules">🏠 Rules</button>
+        <button class="btn small ghost" id="speedBtn" type="button">⏩ Faster</button>
+        <button class="btn small ghost" id="tipsBtn" type="button" title="Short explanations the first time something happens">💡 Tips: on</button>
+      </div>
+      <div class="tools">
+        <button class="btn small yellow" id="undoBtn" type="button" disabled title="Take back your last step in this turn">↩ Undo</button>
+        <button class="btn small red" id="quitBtn" type="button" title="Leave this game and go back to the home screen">⏏ Quit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="overlay"></div>
+
+<script src="data.js"></script>
+<script src="board.js"></script>
+<script src="rules.js"></script>
+<script src="bots.js"></script>
+<script src="ui.js"></script>
+<script src="tips.js"></script>
+<script src="rulesdoc.js"></script>
+<script src="auction.js"></script>
+<script src="flow.js"></script>
+</body>
+</html>
+
+<!-- python3 -m http.server 8000 -->
