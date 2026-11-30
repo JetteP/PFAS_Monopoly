@@ -105,3 +105,5 @@ Sheet cards 24, 32, 33, 26, 27, 29, 30, 36, 38, 39, 41 and 47 were not added (re
 
 
 Cmd + K -> V 
+
+Hosted: jettep.github.io/PFAS_Monopoly/
